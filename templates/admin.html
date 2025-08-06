@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - Vulnerable Web App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>👑 Admin Panel (Access Control Vulnerable)</h3>
+            </div>
+            <div class="card-body">
+                <div class="vulnerability-highlight">
+                    <h5>🔴 Access Control Vulnerabilities</h5>
+                    <p>This admin panel has weak access controls and information disclosure issues.</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>🔧 System Information</h5>
+                        <ul>
+                            <li><strong>Current User:</strong> {{ user.username }}</li>
+                            <li><strong>User ID:</strong> {{ user.id }}</li>
+                            <li><strong>Email:</strong> {{ user.email }}</li>
+                            <li><strong>Admin Status:</strong> {{ user.is_admin }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>📊 System Stats</h5>
+                        <ul>
+                            <li><strong>Database:</strong> SQLite</li>
+                            <li><strong>Framework:</strong> FastAPI</li>
+                            <li><strong>Environment:</strong> Development</li>
+                            <li><strong>Debug Mode:</strong> Enabled</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>👥 User Management</h5>
+                        <div class="list-group">
+                            <a href="/api/users" class="list-group-item list-group-item-action">
+                                View All Users
+                            </a>
+                            <a href="/user/1" class="list-group-item list-group-item-action">
+                                View User 1
+                            </a>
+                            <a href="/user/2" class="list-group-item list-group-item-action">
+                                View User 2
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>🔧 System Configuration</h5>
+                        <div class="list-group">
+                            <a href="/api/config" class="list-group-item list-group-item-action">
+                                View Configuration
+                            </a>
+                            <a href="/api/sensitive-data" class="list-group-item list-group-item-action">
+                                View Sensitive Data
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5>🎯 DAST Testing Scenarios</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6>Access Control</h6>
+                                <ul>
+                                    <li>Missing authorization checks</li>
+                                    <li>Privilege escalation</li>
+                                    <li>Horizontal access control</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Information Disclosure</h6>
+                                <ul>
+                                    <li>System information exposure</li>
+                                    <li>User data disclosure</li>
+                                    <li>Configuration details</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Session Management</h6>
+                                <ul>
+                                    <li>Weak session handling</li>
+                                    <li>Session fixation</li>
+                                    <li>Insecure logout</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>🔍 Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/api/users" class="btn btn-outline-primary">
+                        📋 List All Users
+                    </a>
+                    <a href="/api/config" class="btn btn-outline-warning">
+                        ⚙️ System Config
+                    </a>
+                    <a href="/api/sensitive-data" class="btn btn-outline-danger">
+                        🔒 Sensitive Data
+                    </a>
+                    <a href="/api/execute?command=whoami" class="btn btn-outline-dark">
+                        ⚡ Execute Command
+                    </a>
+                </div>
+
+                <hr>
+
+                <h6>🎯 IDOR Testing</h6>
+                <div class="list-group">
+                    <a href="/user/1" class="list-group-item list-group-item-action">
+                        User ID: 1
+                    </a>
+                    <a href="/user/2" class="list-group-item list-group-item-action">
+                        User ID: 2
+                    </a>
+                    <a href="/user/999" class="list-group-item list-group-item-action">
+                        User ID: 999 (Non-existent)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

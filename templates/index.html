@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Vulnerable Web App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>Welcome to Vulnerable Web App</h1>
+        <p class="lead">This is a deliberately vulnerable web application for DAST (Dynamic Application Security
+            Testing) demonstration.</p>
+
+        <div class="vulnerability-highlight">
+            <h4>🔴 Known Vulnerabilities (For DAST Testing)</h4>
+            <ul>
+                <li><strong>SQL Injection:</strong> Login form and search functionality</li>
+                <li><strong>XSS (Cross-Site Scripting):</strong> Search results and user input</li>
+                <li><strong>IDOR:</strong> User profile access</li>
+                <li><strong>File Upload:</strong> Path traversal and unsafe file uploads</li>
+                <li><strong>RCE:</strong> Command execution endpoint</li>
+                <li><strong>Information Disclosure:</strong> Config and user data exposure</li>
+                <li><strong>Weak Authentication:</strong> Hardcoded credentials</li>
+                <li><strong>SSRF:</strong> Server-side request forgery</li>
+            </ul>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>🔍 Search (XSS Vulnerable)</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="/search" method="GET">
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="q" placeholder="Search..."
+                                    value="<script>alert('XSS')</script>">
+                                <button class="btn btn-primary" type="submit">Search</button>
+                            </div>
+                        </form>
+                        <small class="text-muted">Try: &lt;script&gt;alert('XSS')&lt;/script&gt;</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📁 File Upload (Path Traversal)</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="/upload" method="POST" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <input type="file" class="form-control" name="file" required>
+                            </div>
+                            <button class="btn btn-warning" type="submit">Upload</button>
+                        </form>
+                        <small class="text-muted">Try: ../../../etc/passwd</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>⚡ Command Execution (RCE)</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="/api/execute" method="POST">
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="command" placeholder="Command..."
+                                    value="ls -la">
+                                <button class="btn btn-danger" type="submit">Execute</button>
+                            </div>
+                        </form>
+                        <small class="text-muted">Try: whoami, ls, cat /etc/passwd</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>🌐 SSRF Proxy</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="/api/ssrf" method="GET">
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="url" placeholder="URL..."
+                                    value="http://localhost:8080/api/config">
+                                <button class="btn btn-info" type="submit">Fetch</button>
+                            </div>
+                        </form>
+                        <small class="text-muted">Try: http://localhost:8080/api/config</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>🎯 DAST Testing Targets</h5>
+            </div>
+            <div class="card-body">
+                <h6>Authentication</h6>
+                <ul>
+                    <li><a href="/login">Login Form</a></li>
+                    <li><a href="/api/weak-auth?username=admin&password=admin">Weak Auth</a></li>
+                </ul>
+
+                <h6>API Endpoints</h6>
+                <ul>
+                    <li><a href="/api/users">User List</a></li>
+                    <li><a href="/api/config">Config Data</a></li>
+                    <li><a href="/api/sensitive-data">Sensitive Data</a></li>
+                </ul>
+
+                <h6>User Access</h6>
+                <ul>
+                    <li><a href="/user/1">User Profile 1</a></li>
+                    <li><a href="/user/2">User Profile 2</a></li>
+                </ul>
+
+                <h6>XSS Testing</h6>
+                <ul>
+                    <li><a href="/api/reflected-xss">Reflected XSS</a></li>
+                    <li><a href="/api/stored-xss">Stored XSS</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
